@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { bcaveAxProject } from './bcave-ax';
 
 export type CareerBlock = {
   title: string;
@@ -27,6 +28,14 @@ export type StackGroup = {
   items: string[];
 };
 
+export type ProjectHighlight = {
+  title: string;
+  summary: string;
+  category: string;
+  contribution: string;
+  status: string;
+};
+
 export type ProjectStory = {
   slug: string;
   title: string;
@@ -35,6 +44,7 @@ export type ProjectStory = {
   why: string[];
   challenge: string[];
   toBe: string[];
+  highlights?: ProjectHighlight[];
 };
 
 async function readRootTextFile(filename: string) {
@@ -192,7 +202,7 @@ export async function getProjectStories() {
     .map((segment) => segment.trim())
     .filter((segment) => /^\d+\.\s+/.test(segment));
 
-  return segments.map((segment, index) => {
+  const projects=segments.map((segment, index) => {
     const lines = segment
       .split("\n")
       .map((line) => line.trim())
@@ -246,4 +256,5 @@ export async function getProjectStories() {
       toBe: buckets.toBe,
     } satisfies ProjectStory;
   });
+  return [...projects,bcaveAxProject];
 }

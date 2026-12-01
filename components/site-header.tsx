@@ -9,9 +9,9 @@ import { SiteStackModal } from "@/components/site-stack-modal";
 import { siteConfig } from "@/lib/site-config";
 
 const navItems = [
-  { href: "/#about", label: "About" },
-  { href: "/#career", label: "Career" },
-  { href: "/#projects", label: "Projects" },
+  { href: "/archive#about", label: "About" },
+  { href: "/archive#career", label: "Career" },
+  { href: "/archive#projects", label: "Projects" },
 ];
 
 export function SiteHeader() {

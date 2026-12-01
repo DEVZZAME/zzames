@@ -30,13 +30,13 @@ export function SiteFooter() {
           <div className="space-y-4">
             <p className="text-[10px] font-black uppercase tracking-[0.28em] text-black/35">Links</p>
             <div className="flex flex-col gap-2 text-sm text-black/75">
-              <Link className="interactive-link w-fit" href="/#about">
+              <Link className="interactive-link w-fit" href="/archive#about">
                 About
               </Link>
-              <Link className="interactive-link w-fit" href="/#career">
+              <Link className="interactive-link w-fit" href="/archive#career">
                 Career
               </Link>
-              <Link className="interactive-link w-fit" href="/#projects">
+              <Link className="interactive-link w-fit" href="/archive#projects">
                 Projects
               </Link>
               <a className="interactive-link w-fit" href={siteConfig.githubUrl} rel="noreferrer" target="_blank">
